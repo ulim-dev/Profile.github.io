@@ -212,8 +212,8 @@
   /* ---------- SCROLL REVEAL ---------- */
   .reveal{
     opacity:0;
-    transform:translateY(28px);
-    transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    transform:translateY(40px);
+    transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
   }
   .reveal.in-view{
     opacity:1;
@@ -848,7 +848,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
     targets.forEach(function(el){ io.observe(el); });
   })();
 </script>
