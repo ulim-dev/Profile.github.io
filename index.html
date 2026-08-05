@@ -371,6 +371,51 @@
     background:var(--panel-2);
   }
 
+  /* ---------- PORTOFOLIO / PROYEK ---------- */
+  .proyek-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:1px; background:var(--line);
+    border:1px solid var(--line);
+  }
+  .proyek-card{
+    background:var(--panel); padding:26px 24px;
+    display:flex; flex-direction:column; gap:12px;
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .proyek-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 30px rgba(0,0,0,0.28);
+  }
+  .proyek-top{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .proyek-status{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal);
+  }
+  .proyek-status .pin{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 4px rgba(95,168,160,0.18);
+  }
+  .proyek-card h3{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+  }
+  .proyek-card .desc{
+    color:var(--paper-dim); font-size:0.88rem; flex-grow:1;
+  }
+  .proyek-link{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem;
+    color:var(--gold-soft); text-decoration:none;
+    border-bottom:1px dotted var(--muted);
+    width:fit-content;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .proyek-link:hover{ color:var(--gold-soft); border-color:var(--gold-soft); }
+
   @media (max-width:820px){
     .hero .wrap{ grid-template-columns:1fr; }
     .portrait-frame{ order:-1; max-width:220px; margin:0 auto 12px; }
@@ -567,6 +612,7 @@
       <a href="#pengalaman">Pengalaman</a>
       <a href="#pendidikan">Pendidikan</a>
       <a href="#kemampuan">Kemampuan</a>
+      <a href="#portofolio">Portofolio</a>
       <a href="#kontak">Kontak</a>
     </nav>
   </div>
@@ -786,6 +832,72 @@
           <span class="chip">Enterprise Architecture</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="portofolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="section-title">Portofolio Sistem</h2>
+      <span class="idx mono">Proyek Berjalan</span>
+    </div>
+    <div class="proyek-grid reveal-stagger">
+
+      <div class="proyek-card reveal">
+        <div class="proyek-top">
+          <h3>Survei Kepuasan Mahasiswa</h3>
+          <span class="proyek-status"><span class="pin"></span>Live</span>
+        </div>
+        <p class="desc">Sistem survei kepuasan mahasiswa untuk STIKes Akbidyo — dashboard analisis per unit, rekomendasi otomatis, dan ekspor laporan institusi.</p>
+        <div class="chip-row">
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">JavaScript</span>
+        </div>
+        <a class="proyek-link" href="https://surveikepuasanmahasiswa.mkz.my.id/survei_akbidyo/" target="_blank" rel="noopener noreferrer">Buka sistem ↗</a>
+      </div>
+
+      <div class="proyek-card reveal">
+        <div class="proyek-top">
+          <h3>SIAPIK</h3>
+          <span class="proyek-status"><span class="pin"></span>Live</span>
+        </div>
+        <p class="desc">Sistem informasi untuk mendukung proses administrasi dan pengelolaan data institusi secara digital.</p>
+        <div class="chip-row">
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+        </div>
+        <a class="proyek-link" href="https://uaaka.mkz.my.id/siapik/" target="_blank" rel="noopener noreferrer">Buka sistem ↗</a>
+      </div>
+
+      <div class="proyek-card reveal">
+        <div class="proyek-top">
+          <h3>DEMORME</h3>
+          <span class="proyek-status"><span class="pin"></span>Live</span>
+        </div>
+        <p class="desc">Demo aplikasi yang dipublikasikan melalui GitHub Pages sebagai contoh implementasi front-end.</p>
+        <div class="chip-row">
+          <span class="chip">HTML</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">GitHub Pages</span>
+        </div>
+        <a class="proyek-link" href="https://muhammadmuslim.github.io/DEMORME.github.io/" target="_blank" rel="noopener noreferrer">Buka sistem ↗</a>
+      </div>
+
+      <div class="proyek-card reveal">
+        <div class="proyek-top">
+          <h3>CBT Akbidyo</h3>
+          <span class="proyek-status"><span class="pin"></span>Live</span>
+        </div>
+        <p class="desc">Sistem Computer Based Test untuk STIKes Akbidyo, digunakan untuk pelaksanaan ujian secara daring.</p>
+        <div class="chip-row">
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+        </div>
+        <a class="proyek-link" href="http://cbtakbidyo.online/" target="_blank" rel="noopener noreferrer">Buka sistem ↗</a>
+      </div>
+
     </div>
   </div>
 </section>
