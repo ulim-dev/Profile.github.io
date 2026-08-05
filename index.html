@@ -736,7 +736,7 @@
       <div class="edu-card reveal">
         <span class="yr mono">2019 – 2020</span>
         <h3>S2 — Teknik Elektro</h3>
-        <p>Universitas Diponegoro (cumlaude).</p>
+        <p>Universitas Diponegoro.</p>
       </div>
     </div>
   </div>
@@ -819,23 +819,7 @@
 </footer>
 
 <script>
-  (function(){
-    var splash = document.getElementById('splash');
-    if (!splash) return;
-    var hide = function(){
-      splash.classList.add('splash-hide');
-      document.body.classList.remove('no-scroll');
-    };
-    var MIN_DURATION = 2800; // biarkan animasi logo (~2.65s) selesai dulu
-    window.addEventListener('load', function(){
-      setTimeout(hide, MIN_DURATION);
-    });
-    // fallback jika load event lambat / gagal
-    setTimeout(hide, MIN_DURATION + 1500);
-    splash.addEventListener('click', hide);
-  })();
-
-  (function(){
+  var startReveal = function(){
     var targets = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
       targets.forEach(function(el){ el.classList.add('in-view'); });
@@ -850,6 +834,27 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
     targets.forEach(function(el){ io.observe(el); });
+  };
+
+  (function(){
+    var splash = document.getElementById('splash');
+    if (!splash) { startReveal(); return; }
+    var started = false;
+    var hide = function(){
+      splash.classList.add('splash-hide');
+      document.body.classList.remove('no-scroll');
+      // baru mulai amati elemen "reveal" setelah splash benar-benar hilang,
+      // supaya section yang sudah kelihatan di layar pertama tetap animasi
+      // masuk, bukan langsung selesai diam-diam di balik splash.
+      if (!started) { started = true; setTimeout(startReveal, 350); }
+    };
+    var MIN_DURATION = 2800; // biarkan animasi logo (~2.65s) selesai dulu
+    window.addEventListener('load', function(){
+      setTimeout(hide, MIN_DURATION);
+    });
+    // fallback jika load event lambat / gagal
+    setTimeout(hide, MIN_DURATION + 1500);
+    splash.addEventListener('click', hide);
   })();
 </script>
 </body>
